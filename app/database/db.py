@@ -1,10 +1,16 @@
-
 import sqlite3
+import sys
 from pathlib import Path
 
 
-# Caminho do banco de dados
-BASE_DIR = Path(__file__).resolve().parents[2]
+if getattr(sys, "frozen", False):
+    # Aplicativo empacotado
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    # Aplicativo em desenvolvimento
+    BASE_DIR = Path(__file__).resolve().parents[2]
+
+
 DATABASE_PATH = BASE_DIR / "data" / "widgets.db"
 
 

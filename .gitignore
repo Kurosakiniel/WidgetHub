@@ -1,15 +1,45 @@
 # Ambientes virtuais
 venv/
 .venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
 
 # Banco de dados local
 data/*.db
 data/*.sqlite
 data/*.sqlite3
 
-# Arquivos temporários do Python
-__pycache__/
-*.py[cod]
+# PyInstaller
+build/
+dist/
+*.manifest
+*.spec.bak
 
-# Variáveis de ambiente
+# Arquivos de configuração e segredos
 .env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Testes e ferramentas
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
