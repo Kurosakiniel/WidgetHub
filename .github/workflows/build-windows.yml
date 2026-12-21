@@ -1,0 +1,40 @@
+name: Build WidgetHub Windows
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Gerar executavel
+        run: |
+          pyinstaller WidgetHub.spec --clean
+
+      - name: Compactar aplicativo
+        run: |
+          Compress-Archive -Path "dist/WidgetHub" -DestinationPath "dist/WidgetHub-Windows-Portable.zip" -Force
+
+      - name: Disponibilizar arquivo
+        uses: actions/upload-artifact@v4
+        with:
+          name: WidgetHub-Windows-Portable
+          path: dist/WidgetHub-Windows-Portable.zip
+          retention-days: 30
